@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Analyzer Demo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simpledotcss/simple.min.css">
+    <style>
+        body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .upload-area {
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .upload-area:hover {
+            background: #ecf0f1;
+            border-color: #2980b9;
+        }
+        .upload-area.dragover {
+            background: #d5f4e6;
+            border-color: #27ae60;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+        .btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        .output {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            white-space: pre-wrap;
+            display: none;
+        }
+        .output.show {
+            display: block;
+        }
+        .options {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        select, input[type="text"] {
+            padding: 0.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .loading.show {
+            display: block;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📄 Document Analyzer Demo</h1>
+        <p class="subtitle">在线文档智能分析工具</p>
+    </header>
+
+    <main>
+        <div class="info-box">
+            <strong>⚠️ 说明：</strong> 这是一个演示页面。完整的文档分析功能需要在本地运行 Python 脚本。
+        </div>
+
+        <section>
+            <h2>📤 上传文档</h2>
+            <div class="upload-area" id="dropArea">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📁</div>
+                <p>拖拽文件到此处或点击上传</p>
+                <p style="color: #7f8c8d; font-size: 0.9rem;">支持 PDF、DOCX、MD、TXT 格式</p>
+                <input type="file" id="fileInput" accept=".pdf,.docx,.md,.txt" style="display: none;">
+            </div>
+            <div id="fileInfo" style="margin: 1rem 0; display: none;"></div>
+        </section>
+
+        <section>
+            <h2>⚙️ 分析选项</h2>
+            <div class="options">
+                <div>
+                    <label>摘要模式：</label>
+                    <select id="summaryMode">
+                        <option value="brief">简略摘要</option>
+                        <option value="standard" selected>标准摘要</option>
+                        <option value="detailed">详细摘要</option>
+                    </select>
+                </div>
+                <div>
+                    <label>输出格式：</label>
+                    <select id="outputFormat">
+                        <option value="text">文本</option>
+                        <option value="markdown" selected>Markdown</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn" id="analyzeBtn" disabled>🔍 开始分析</button>
+        </section>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>正在分析文档...</p>
+        </div>
+
+        <section>
+            <h2>📊 分析结果</h2>
+            <div class="output" id="output"></div>
+        </section>
+
+        <section>
+            <h2>🚀 本地运行</h2>
+            <p>要在本地使用完整的文档分析功能，请按以下步骤操作：</p>
+            <pre><code># 1. 克隆仓库
+git clone https://github.com/mrfeixiang/doc-body.git
+cd doc-body
+
+# 2. 安装依赖
+pip install -r requirements.txt
+
+# 3. 运行分析
+python src/main.py your_document.pdf</code></pre>
+
+            <h3>命令行参数</h3>
+            <ul>
+                <li><code>-m brief</code> - 生成简略摘要</li>
+                <li><code>-m standard</code> - 生成标准摘要（默认）</li>
+                <li><code>-m detailed</code> - 生成详细摘要</li>
+                <li><code>-o output.md</code> - 将结果保存到文件</li>
+                <li><code>--print</code> - 在终端打印摘要</li>
+                <li><code>--stats</code> - 仅显示统计信息</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔗 相关链接</h2>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                <a href="https://github.com/mrfeixiang/doc-body" target="_blank" class="btn">📦 GitHub 仓库</a>
+                <a href="https://mrfeixiang.github.io/doc-body/" target="_blank" class="btn">🌐 GitHub Pages</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2024 Document Analyzer. Built with ❤️ for developers.</p>
+    </footer>
+
+    <script>
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const output = document.getElementById('output');
+        const loading = document.getElementById('loading');
+
+        // 文件拖拽处理
+        dropArea.addEventListener('click', () => fileInput.click());
+
+        dropArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropArea.classList.add('dragover');
+        });
+
+        dropArea.addEventListener('dragleave', () => {
+            dropArea.classList.remove('dragover');
+        });
+
+        dropArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            const validExtensions = ['.pdf', '.docx', '.md', '.txt'];
+            const fileExt = '.' + file.name.split('.').pop().toLowerCase();
+
+            if (!validExtensions.includes(fileExt)) {
+                alert('不支持的文件格式！请上传 PDF、DOCX、MD 或 TXT 文件。');
+                return;
+            }
+
+            fileInfo.style.display = 'block';
+            fileInfo.innerHTML = `
+                <div class="success-box">
+                    <strong>✓ 已选择文件：</strong> ${file.name}<br>
+                    <strong>文件大小：</strong> ${(file.size / 1024).toFixed(2)} KB
+                </div>
+            `;
+            analyzeBtn.disabled = false;
+        }
+
+        analyzeBtn.addEventListener('click', () => {
+            const mode = document.getElementById('summaryMode').value;
+            const format = document.getElementById('outputFormat').value;
+
+            loading.classList.add('show');
+            output.classList.remove('show');
+
+            // 模拟分析过程
+            setTimeout(() => {
+                loading.classList.remove('show');
+
+                // 生成模拟输出
+                const mockOutput = `📄 文件信息:
+  文件名: ${fileInput.files[0].name}
+  格式: ${fileInput.files[0].name.split('.').pop().toUpperCase()}
+  大小: ${(fileInput.files[0].size / 1024).toFixed(2)} KB
+
+📊 文本统计:
+  总字数: 1,234
+  中文: 856
+  英文: 378
+  语言: chinese
+  句子数: 56
+
+🔑 核心关键词:
+  文档分析, 智能处理, 摘要生成, 关键词提取
+
+📝 摘要 (${mode} 模式):
+  这是一份智能文档分析工具的演示输出。
+  完整的分析功能需要在本地运行 Python 脚本。
+
+⚠️ 注意:
+  这是一个演示页面。要获得完整的文档分析功能，
+  请在本地运行 Python 脚本或查看 GitHub 仓库。`;
+
+                output.textContent = mockOutput;
+                output.classList.add('show');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

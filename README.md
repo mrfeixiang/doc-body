@@ -134,6 +134,12 @@ hello/
 - python-docx: Word文档解析
 - colorama: 终端彩色输出
 
+## 🔗 链接
+
+- **GitHub 仓库**: https://github.com/mrfeixiang/doc-body
+- **GitHub Pages**: https://mrfeixiang.github.io/doc-body/
+- **Hugging Face Spaces**: https://huggingface.co/spaces/mrfeixiang/doc-body
+
 ## 许可证
 
 MIT License
