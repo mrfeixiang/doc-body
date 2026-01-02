@@ -2,7 +2,7 @@
 title: Document Analyzer
 emoji: 📄
 colorFrom: blue
-colorTo: cyan
+colorTo: indigo
 sdk: static
 pinned: false
 license: mit
