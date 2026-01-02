@@ -138,7 +138,7 @@ hello/
 
 - **GitHub 仓库**: https://github.com/mrfeixiang/doc-body
 - **GitHub Pages**: https://mrfeixiang.github.io/doc-body/
-- **Hugging Face Spaces**: https://huggingface.co/spaces/mrfeixiang/doc-body
+- **Hugging Face Spaces**: https://huggingface.co/spaces/Mimixicool/doc-body
 
 ## 许可证
 
