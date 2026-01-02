@@ -1,0 +1,18 @@
+{
+  "name": "document-analyzer",
+  "version": "1.0.0",
+  "description": "智能文档分析技能 - 自动解析PDF、DOCX等文档并生成结构化摘要",
+  "capabilities": [
+    "分析文档内容",
+    "提取关键信息",
+    "生成智能摘要",
+    "支持多种文档格式"
+  ],
+  "tools": [
+    "file_handler",
+    "text_utils",
+    "pdf_parser",
+    "docx_parser",
+    "summary_generator"
+  ]
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Analyzer - 文档智能分析工具</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simpledotcss/simple.min.css">
+    <style>
+        body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #333;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            padding: 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+        }
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 0.5rem;
+            transition: background 0.2s;
+        }
+        .cta-button:hover {
+            background: #2980b9;
+        }
+        .cta-button.secondary {
+            background: #95a5a6;
+        }
+        .cta-button.secondary:hover {
+            background: #7f8c8d;
+        }
+        .installation {
+            background: #ecf0f1;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .example-output {
+            border-left: 4px solid #3498db;
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📄 Document Analyzer</h1>
+        <p class="subtitle">智能文档分析工具 - 自动解析文档并生成摘要</p>
+        <div style="margin-top: 1.5rem;">
+            <a href="#installation" class="cta-button">快速开始</a>
+            <a href="https://github.com" class="cta-button secondary">查看源码</a>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>✨ 功能特性</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>多格式支持</h3>
+                    <p>支持 PDF、Word(DOCX)、Markdown、TXT 四种文档格式</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>智能解析</h3>
+                    <p>自动提取文档文本、元数据和结构信息</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔑</div>
+                    <h3>关键词提取</h3>
+                    <p>基于词频和停用词过滤提取核心关键词</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>摘要生成</h3>
+                    <p>提供简略、标准、详细三种摘要模式</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>语言检测</h3>
+                    <p>自动识别文档主要语言（中文/英文/混合）</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>结构化输出</h3>
+                    <p>生成美观的 Markdown 格式摘要报告</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="installation" class="installation">
+            <h2>🚀 快速开始</h2>
+            
+            <h3>1. 安装依赖</h3>
+            <pre><code>pip install -r requirements.txt</code></pre>
+
+            <h3>2. 基本使用</h3>
+            <pre><code># 标准模式分析
+python src/main.py document.pdf
+
+# 简略摘要
+python src/main.py document.pdf -m brief
+
+# 详细摘要
+python src/main.py document.pdf -m detailed
+
+# 保存摘要到文件
+python src/main.py document.pdf -o summary.md</code></pre>
+
+            <h3>3. 命令行参数</h3>
+            <ul>
+                <li><code>file</code> - 要分析的文档文件路径（必需）</li>
+                <li><code>-m, --mode</code> - 摘要模式: brief(简略) / standard(标准) / detailed(详细)</li>
+                <li><code>-o, --output</code> - 输出摘要到指定文件</li>
+                <li><code>--print</code> - 在终端打印摘要内容</li>
+                <li><code>--stats</code> - 仅显示文档统计信息</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>📋 输出示例</h2>
+            
+            <div class="example-output">
+                <h3>📄 文件信息</h3>
+                <pre><code>文件名: sample_doc.md
+格式: MARKDOWN
+大小: 2.74 KB</code></pre>
+            </div>
+
+            <div class="example-output">
+                <h3>📊 文本统计</h3>
+                <pre><code>总字数: 807
+中文: 802
+英文: 5
+语言: chinese
+句子数: 32</code></pre>
+            </div>
+
+            <div class="example-output">
+                <h3>🔑 核心关键词</h3>
+                <pre><code>人工智能技术发展报告, 摘要, 机器学习,
+深度学习, 自然语言处理, 发展趋势</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>🏗️ 技术架构</h2>
+            <h3>项目结构</h3>
+            <pre><code>hello/
+├── skills/
+│   └── document-analyzer/       # Skill配置
+│       ├── skill.json
+│       └── prompt.md
+├── src/
+│   ├── main.py                  # CLI入口
+│   ├── analyzer/                # 分析器模块
+│   │   ├── processor.py         # 文档处理器
+│   │   ├── pdf_parser.py        # PDF解析器
+│   │   ├── docx_parser.py       # Word解析器
+│   │   └── summary_generator.py # 摘要生成器
+│   └── utils/                   # 工具模块
+│       ├── file_handler.py      # 文件处理
+│       └── text_utils.py        # 文本处理
+├── tests/                       # 测试文件
+├── test_samples/                # 测试样例
+├── requirements.txt             # 依赖列表
+└── README.md                    # 项目文档</code></pre>
+
+            <h3>核心模块</h3>
+            <ul>
+                <li><strong>DocumentProcessor</strong> - 文档处理器主类，协调各模块完成分析流程</li>
+                <li><strong>PDFParser/DocxParser</strong> - 专门解析PDF和Word文档</li>
+                <li><strong>SummaryGenerator</strong> - 摘要生成器，支持多种输出模式</li>
+                <li><strong>FileHandler/TextUtils</strong> - 文件处理和文本分析工具类</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🧪 测试</h2>
+            <pre><code># 运行所有测试
+python3 tests/test_processor.py
+
+# 预期输出
+Ran 8 tests in 0.001s
+OK</code></pre>
+        </section>
+
+        <section>
+            <h2>📦 依赖项</h2>
+            <ul>
+                <li><strong>PyPDF2</strong> - PDF文档解析</li>
+                <li><strong>python-docx</strong> - Word文档解析</li>
+                <li><strong>colorama</strong> - 终端彩色输出</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>📄 许可证</h2>
+            <p>MIT License</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2024 Document Analyzer. Built with ❤️ for developers.</p>
+    </footer>
+</body>
+</html>
